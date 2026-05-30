@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L7E82MLW2X"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-L7E82MLW2X');
+</script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Aventura SQL — Aprende bases de datos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+<style>
+  .hub{ max-width: 1100px; margin: 0 auto; padding: 40px 28px 80px; position:relative; z-index:1; }
+  .hub-hero{ text-align:center; margin: 24px 0 44px; }
+  .hub-hero h1{
+    font-size: clamp(38px, 6vw, 64px); margin: 14px 0 10px;
+    line-height: 1.02; letter-spacing: -.015em; font-weight: 600;
+  }
+  .hub-hero p{
+    font-size: 19px; color: var(--ink-soft); max-width: 640px;
+    margin: 0 auto; line-height: 1.5;
+  }
+  .hub-mark{
+    display:inline-flex; align-items:center; gap:10px;
+    background: var(--sun); border:3px solid var(--line); border-radius:999px;
+    padding: 8px 18px; font-weight:600; font-size:14px;
+    box-shadow: var(--shadow);
+  }
+  .hub-grid{
+    display:grid; grid-template-columns: 1fr 1fr; gap: 24px;
+  }
+  @media (max-width: 820px){ .hub-grid{ grid-template-columns:1fr } }
+
+  .toc-card.compact{ padding: 22px; }
+  .toc-card.compact .ill{ height: 130px; }
+  .toc-card.compact h2{ font-size: 24px; }
+  .toc-card.compact p{ font-size: 14px; margin-bottom: 12px; }
+
+  .section-label{
+    display:flex; align-items:center; gap:14px;
+    margin: 44px 0 18px;
+  }
+  .section-label .line{ flex:1; height:3px; background: var(--line); border-radius:2px; opacity:.18 }
+  .section-label .lab{
+    font-family: var(--mono); font-size: 13px; font-weight: 700; letter-spacing:.08em;
+    background: white; border:3px solid var(--line); border-radius:999px;
+    padding: 6px 14px; box-shadow: var(--shadow);
+    text-transform: uppercase;
+  }
+  .section-label .lab.mint{ background: var(--mint); }
+  .section-label .lab.sky{ background: var(--sky); }
+  .section-label .lab.sun{ background: var(--sun); }
+
+  .toc-card.soon{
+    opacity: .55; cursor: default; pointer-events: none;
+  }
+  .toc-card.soon .badge-soon{
+    position: absolute; top: 14px; left: 14px;
+    background: var(--ink); color: white;
+    border: 2px solid var(--line); border-radius: 999px;
+    padding: 4px 10px; font-size: 11px; font-weight: 700;
+    font-family: var(--mono); letter-spacing: .04em;
+  }
+
+  .toc-card{
+    display:block; text-decoration:none; color:inherit;
+    background: var(--paper);
+    border: 3px solid var(--line);
+    border-radius: var(--r-lg);
+    box-shadow: var(--shadow-lg);
+    padding: 28px;
+    transition: transform .15s, box-shadow .15s;
+    position: relative; overflow: hidden;
+  }
+  .toc-card:hover{ transform: translate(-3px, -3px); box-shadow: 9px 9px 0 var(--line); }
+  .toc-card .ord{
+    position:absolute; top:-14px; right:18px;
+    background: var(--sun); border:3px solid var(--line); border-radius: 12px;
+    padding: 6px 14px; font-weight:700; font-size:14px;
+    box-shadow: var(--shadow);
+  }
+  .toc-card .ord.alt{ background: var(--coral); }
+  .toc-card .ill{
+    height: 160px; border-radius: var(--r-md);
+    border: 3px solid var(--line);
+    margin-bottom: 18px;
+    position: relative; overflow: hidden;
+    background: #f8efde;
+  }
+  .toc-card .ill.sky{ background: #dff0ff; }
+  .toc-card .ill.coral{ background: #ffe1db; }
+  .toc-card h2{
+    margin: 0 0 6px;
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: -.01em;
+  }
+  .toc-card .meta{
+    display: inline-flex; align-items:center; gap:8px;
+    font-size: 13px; color: var(--ink-soft);
+    margin-bottom: 10px;
+    font-weight: 500;
+  }
+  .toc-card .meta .pill{
+    background: white; border:2px solid var(--line); border-radius: 999px;
+    padding: 2px 10px;
+  }
+  .toc-card p{
+    margin: 0 0 16px;
+    color: var(--ink-soft); font-size: 15px; line-height: 1.5;
+  }
+  .toc-card .go{
+    display: inline-flex; align-items:center; gap:8px;
+    font-weight: 700; font-size: 16px;
+  }
+  .toc-card .go .arr{
+    display: inline-grid; place-items:center;
+    width: 32px; height: 32px; border-radius: 50%;
+    background: var(--ink); color: white; font-size: 16px;
+    transition: transform .15s;
+  }
+  .toc-card:hover .go .arr{ transform: translateX(4px); }
+
+  /* illustration pieces */
+  .ill-stack{
+    position:absolute; left: 22px; top: 24px;
+    display:flex; flex-direction:column; gap:8px;
+  }
+  .ill-row{
+    background: white; border: 3px solid var(--line);
+    border-radius: 10px; padding: 6px 12px;
+    font-family: var(--mono); font-size: 13px;
+    box-shadow: 3px 3px 0 var(--line);
+    width: 200px;
+  }
+  .ill-row.sky{ background: var(--sky) }
+  .ill-row.mint{ background: var(--mint) }
+  .ill-row.lav{ background: var(--lav) }
+  .ill-row.coral{ background: var(--coral) }
+
+  .ill-paper{
+    position:absolute; right: 18px; top: 16px;
+    width: 130px; height: 130px;
+    background:
+      repeating-linear-gradient(0deg, transparent, transparent 18px, rgba(34,34,59,.12) 18px, rgba(34,34,59,.12) 19px),
+      white;
+    border: 3px solid var(--line); border-radius: 10px;
+    box-shadow: 3px 3px 0 var(--line);
+    transform: rotate(6deg);
+  }
+  .ill-pen{
+    position:absolute; right: 36px; bottom: 18px;
+    width: 90px; height: 14px;
+    background: var(--coral); border: 3px solid var(--line); border-radius: 999px;
+    transform: rotate(-22deg); box-shadow: 3px 3px 0 var(--line);
+  }
+  .ill-pen::before{
+    content:""; position:absolute; right:-10px; top:-2px;
+    width: 16px; height: 18px;
+    background: var(--ink); border:3px solid var(--line);
+    border-radius: 0 60% 60% 0;
+  }
+  .ill-tag{
+    position: absolute; left: 18px; bottom: 18px;
+    display:inline-flex; gap:6px; align-items:center;
+    background: var(--sun); border: 3px solid var(--line);
+    border-radius: 999px; padding: 4px 10px;
+    font-family: var(--mono); font-size:12px; font-weight:700;
+    box-shadow: 3px 3px 0 var(--line);
+  }
+
+  .hub-foot{
+    text-align:center; margin-top: 40px;
+    color: var(--ink-soft); font-size: 13px;
+  }
+</style>
+</head>
+<body>
+<div class="bg-decor"></div>
+<div class="hub">
+  <div class="hub-hero">
+    <div class="hub-mark">
+      <span style="display:inline-block;width:18px;height:18px;border-radius:5px;background:var(--line)"></span>
+      Aventura SQL
+    </div>
+    <h1>Aprende bases de datos<br/>y programación, paso a paso.</h1>
+    <p>Cursos visuales e interactivos, organizados por temas. Empieza por bases de datos y avanza hacia programación a tu ritmo.</p>
+  </div>
+
+  <div class="section-label">
+    <span class="line"></span>
+    <span class="lab sky">Database basics 💾</span>
+    <span class="line"></span>
+  </div>
+
+  <div class="hub-grid">
+    <a class="toc-card" href="curso.html">
+      <div class="ord">01</div>
+      <div class="ill sky">
+        <div class="ill-stack">
+          <div class="ill-row sky">SELECT * FROM …</div>
+          <div class="ill-row mint">id · nombre · edad</div>
+          <div class="ill-row lav">JOIN mascotas</div>
+          <div class="ill-row coral">WHERE ciudad = 'Lima'</div>
+        </div>
+        <div class="ill-tag">10 pasos</div>
+      </div>
+      <div class="meta">
+        <span class="pill">curso interactivo</span>
+        <span class="pill">15–25 min</span>
+      </div>
+      <h2>Aprende bases de datos en 10 pasos</h2>
+      <p>De "¿qué es una BD?" a JOIN, con tablas que reaccionan, mini-juegos y un playground SQL real para experimentar al final.</p>
+      <div class="go">Empezar el curso <span class="arr">→</span></div>
+    </a>
+
+    <a class="toc-card" href="taller.html">
+      <div class="ord alt">02</div>
+      <div class="ill coral">
+        <div class="ill-paper"></div>
+        <div class="ill-stack" style="top:34px">
+          <div class="ill-row mint">jugadores</div>
+          <div class="ill-row lav">partidas</div>
+          <div class="ill-row sky">items</div>
+        </div>
+        <div class="ill-pen"></div>
+        <div class="ill-tag" style="background:var(--mint)">en papel ✏️</div>
+      </div>
+      <div class="meta">
+        <span class="pill">taller práctico</span>
+        <span class="pill">20–30 min</span>
+        <span class="pill">imprimible</span>
+      </div>
+      <h2>Diseña tu propia base de datos</h2>
+      <p>Elige un tema (servidor de Discord o Minecraft), piensa qué guardar, dibuja tus tablas y escribe las consultas SQL que necesitarías. Para llenar en pantalla o imprimir.</p>
+      <div class="go">Abrir el taller <span class="arr">→</span></div>
+    </a>
+  </div>
+
+  <div class="section-label">
+    <span class="line"></span>
+    <span class="lab" style="background:var(--lav)">Proyecto real · App de colegio 🏫</span>
+    <span class="line"></span>
+  </div>
+
+  <div class="hub-grid">
+    <a class="toc-card compact" href="modelo-colegio.html">
+      <div class="ord" style="background:var(--lav)">03</div>
+      <div class="ill" style="background:#ede2ff">
+        <div class="ill-stack" style="top:16px; left:18px">
+          <div class="ill-row lav">colegios</div>
+          <div class="ill-row sky">alumnos</div>
+          <div class="ill-row mint">comunicados</div>
+          <div class="ill-row coral">asistencias</div>
+        </div>
+        <div class="ill-tag" style="background:var(--lav)">CREATE TABLE</div>
+      </div>
+      <div class="meta">
+        <span class="pill">DB Browser SQLite</span>
+        <span class="pill">25–35 min</span>
+      </div>
+      <h2>Modela una app de colegio</h2>
+      <p>Diseña el esquema de una app real (estilo Eventifica): alumnos, grupos, comunicados, calificaciones, asistencias. Termina con un archivo <span class="mono">.sql</span> listo para abrir en DB Browser.</p>
+      <div class="go">Empezar el proyecto <span class="arr">→</span></div>
+    </a>
+
+    <a class="toc-card compact" href="consultas-colegio.html">
+      <div class="ord" style="background:var(--mint)">04</div>
+      <div class="ill" style="background:#e0f7ec">
+        <div class="ill-stack" style="top:16px; left:18px">
+          <div class="ill-row mint">SELECT a.nick</div>
+          <div class="ill-row sky">JOIN materias m</div>
+          <div class="ill-row lav">GROUP BY curso</div>
+          <div class="ill-row sun">AVG(nota) ≥ 7</div>
+        </div>
+        <div class="ill-tag" style="background:var(--mint)">SQL real</div>
+      </div>
+      <div class="meta">
+        <span class="pill">queries reales</span>
+        <span class="pill">25–35 min</span>
+      </div>
+      <h2>Consulta como un pro</h2>
+      <p>Con la base del Curso 03 cargada, escribe las consultas que la app necesita: lista de alumnos por curso, promedios por materia, asistencia, comunicados leídos. JOINs múltiples, <span class="mono">GROUP BY</span> y vistas.</p>
+      <div class="go">Empezar las consultas <span class="arr">→</span></div>
+    </a>
+  </div>
+
+  <div class="section-label">
+    <span class="line"></span>
+    <span class="lab mint">Fundamentos de programación 💻</span>
+    <span class="line"></span>
+  </div>
+
+  <div class="hub-grid">
+    <a class="toc-card compact" href="fundamentos-app.html">
+      <div class="ord" style="background:var(--sky)">05</div>
+      <div class="ill" style="background:#dff0ff">
+        <div class="ill-stack" style="top:16px; left:18px">
+          <div class="ill-row sky">lenguaje</div>
+          <div class="ill-row mint">programa</div>
+          <div class="ill-row lav">app móvil / web</div>
+          <div class="ill-row coral">cliente ↔ servidor</div>
+        </div>
+        <div class="ill-tag" style="background:var(--sky)">el mapa 🗺</div>
+      </div>
+      <div class="meta">
+        <span class="pill">conceptos</span>
+        <span class="pill">25–35 min</span>
+      </div>
+      <h2>De lenguaje a app</h2>
+      <p>Lenguajes vs programas vs apps. Escritorio, web y móvil. Frameworks. Tipos de bases de datos. Por qué SQLite no te sirve para distribuir. Cliente, servidor, backend, frontend — y por qué Supabase te salva.</p>
+      <div class="go">Ver el mapa <span class="arr">→</span></div>
+    </a>
+
+    <a class="toc-card compact" href="algoritmia.html">
+      <div class="ord" style="background:var(--sun)">06</div>
+      <div class="ill" style="background:#fff5d6">
+        <div class="ill-stack" style="top:16px; left:18px">
+          <div class="ill-row sun">si edad ≥ 18:</div>
+          <div class="ill-row mint">para cada x en lista:</div>
+          <div class="ill-row lav">funcion saludo()</div>
+          <div class="ill-row coral">return total</div>
+        </div>
+        <div class="ill-tag" style="background:var(--sun)">algoritmos</div>
+      </div>
+      <div class="meta">
+        <span class="pill">pseudocódigo</span>
+        <span class="pill">20–30 min</span>
+      </div>
+      <h2>Fundamentos de algoritmia</h2>
+      <p>La forma de pensar de la programación: pasos, variables, condicionales, bucles y funciones. Con un simulador que ejecuta paso a paso lo que escribes.</p>
+      <div class="go">Empezar a pensar <span class="arr">→</span></div>
+    </a>
+
+    <a class="toc-card compact" href="conecta-codigo.html">
+      <div class="ord" style="background:var(--coral)">07</div>
+      <div class="ill" style="background:#ffe1db">
+        <div class="ill-stack" style="top:16px; left:18px">
+          <div class="ill-row coral">db.run('SELECT *')</div>
+          <div class="ill-row mint">supabase.from()</div>
+          <div class="ill-row lav">import sqlite3</div>
+          <div class="ill-row sun">fetch('/api')</div>
+        </div>
+        <div class="ill-tag" style="background:var(--coral)">SQL + código</div>
+      </div>
+      <div class="meta">
+        <span class="pill">JS · Python</span>
+        <span class="pill">25–35 min</span>
+      </div>
+      <h2>Conecta código con tu base</h2>
+      <p>Cómo se le pide datos a una base desde un programa real. Ejemplos en JavaScript y Python, con SQLite local y con Supabase en la nube. Errores comunes y buenas prácticas.</p>
+      <div class="go">Ver el código <span class="arr">→</span></div>
+    </a>
+  </div>
+
+  <div class="section-label">
+    <span class="line"></span>
+    <span class="lab" style="background:var(--coral)">Programación 🚀</span>
+    <span class="line"></span>
+  </div>
+
+  <div class="hub-grid">
+    <div class="toc-card compact soon">
+      <div class="badge-soon">próximamente</div>
+      <div class="ord" style="background:var(--ink); color:white">08+</div>
+      <div class="ill" style="background:#f0eada">
+        <div class="ill-stack" style="top:16px; left:18px">
+          <div class="ill-row" style="background:#d8d3bc">function App() {…}</div>
+          <div class="ill-row" style="background:#d8d3bc">useEffect(...)</div>
+          <div class="ill-row" style="background:#d8d3bc">const &#123; data &#125; = await</div>
+        </div>
+      </div>
+      <div class="meta">
+        <span class="pill">JavaScript moderno</span>
+        <span class="pill">React</span>
+        <span class="pill">APIs</span>
+      </div>
+      <h2>Empieza a programar</h2>
+      <p>Bloque dedicado a construir tu primera app real: HTML/CSS, JavaScript, React, manejo de estado, llamadas a la API de Supabase, deploy. Próximamente.</p>
+      <div class="go" style="color:var(--ink-soft)">Coming soon</div>
+    </div>
+  </div>
+
+  <div class="hub-foot">
+    Tip: avanza en orden. Cada grupo asume lo aprendido en el anterior.
+  </div>
+</div>
+</body>
+</html>
