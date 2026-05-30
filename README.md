@@ -54,4 +54,4 @@ python3 -m http.server 8000
 **Código fuente:** [MIT License](LICENSE)  
 **Contenido educativo:** [CC-BY-SA 4.0](LICENSE-CONTENT)
 
-**Autor:** Jorge Verón — [lab.ereirea.com](https://lab.ereirea.com)
+**Autor:** Jorge Verón — [lab.ereerea.com](https://lab.ereerea.com)
